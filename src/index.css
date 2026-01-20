@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* ================================
+   BASE THEME
+================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+   h1 {
+      @apply text-2xl font-bold text-white font-inter;
+   }
+
+   h2 {
+      @apply text-xl font-semibold text-[#666]
+   }
+
+   h3 {
+      @apply text-lg font-semibold text-primary
+   }
+
+   p {
+      @apply text-lg text-[#666]
+   }
+}
+
+/* ================================
+   THEME VARIABLES
+================================ */
+@theme {
+  /* =====================
+     Primary Colors
+  ====================== */
+  --color-primary: #FAA4A4;
+  --color-primary-light: #f7dfe0;
+  --color-primary-border: #e69995;
+  --color-secondary: rgb(141, 92, 92);
+
+  /* =====================
+     Indicator Colors
+  ====================== */
+  --color-indicator-bg: #e8def8;
+  --color-indicator-progress: #65558F;
+
+  /* =====================
+     Text Colors
+  ====================== */
+  --color-primary-text: #ffffff;
+  --color-secondary-text: #9e9e9e;
+  --color-error-text: #E99797;
+
+  /* =====================
+     Text Input Colors
+  ====================== */
+  --color-text-input-hint: rgba(255, 255, 255, 0.7);
+  --color-text-input-border: rgba(255, 255, 255, 0.54);
+
+  /* =====================
+     Title Colors
+  ====================== */
+  --color-title-text: #E99797;
+
+  /* =====================
+     Component Backgrounds
+  ====================== */
+  --color-container-bg: #262626;
+
+  /* =====================
+     Buttons
+  ====================== */
+  --color-back-button: #E99797;
+  --color-button-bg: #E99797;
+  --color-button-color: #E99797;
+  --color-radio-button: rgb(32, 32, 32);
+  --color-text-field-bg: #1E1E1E;
+
+  /* =====================
+     Header / Background
+  ====================== */
+  --color-header-bg: #121212;
+  --color-header-border: #353535;
+  --color-main-bg: #121212;
+  --color-drawer-icons: rgb(199, 130, 130);
+
+  /* =====================
+     Login Page
+  ====================== */
+  --color-login-pages-bg: #121212;
+
+  /* =====================
+     Snackbar Colors
+  ====================== */
+  --color-snackbar-error: #ff0000;
+  --color-snackbar-saved: #00ff00;
+
+  /* =====================
+     Macro Colors
+  ====================== */
+  --color-calories: orange;
+  --color-protein: blue;
+  --color-carbs: green;
+  --color-fat: purple;
+
+  /* =====================
+     Star Rating Colors
+  ====================== */
+  --color-five-star: #B9F2FF;
+  --color-four-star: #50C878;
+  --color-three-star: #FFD700;
+  --color-two-star: rgb(240, 227, 227);
+  --color-one-star: #CD7F32;
+
+  /* Font */
+   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+
+/* ================================
+   SLIDE ANIMATION
+================================ */
+.slide-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 500ms ease-in-out, opacity 500ms ease-in-out;
+}
+
+.slide-exit {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.slide-exit-active {
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 500ms ease-in-out, opacity 500ms ease-in-out;
+}
+
+/* Pulse animation for active card */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Bounce animation for navigation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+}
+
+.bounce-left {
+  animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce-right {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.bounce-right {
+  animation: bounce-right 0.5s ease-in-out;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+/* This will pause the animation when hovering over the animated element itself */
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Or if you want to pause when hovering over the parent group */
+.group:hover .animate-scroll {
+  animation-play-state: paused;
+}
+@tailwind utilities;

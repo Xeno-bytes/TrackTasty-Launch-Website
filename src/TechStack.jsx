@@ -1,0 +1,109 @@
+import './index.css';
+
+import FlutterIc from './assets/techstack/ic_flutter.webp'
+import FirebaseIc from './assets/techstack/ic_firebase.png'
+import DeepSeekIc from './assets/techstack/ic_deepseek.png'
+import GeminiIc from './assets/techstack/ic_gemini.png'
+import FatSecretIc from './assets/techstack/ic_fatsecret.png'
+
+const technologies = [
+  { 
+    name: 'Flutter', 
+    desc: 'Cross-platform framework for building the mobile interface.', 
+    src: FlutterIc 
+  },
+  { 
+    name: 'Firebase', 
+    desc: 'Cloud backend for user authentication and data storage.', 
+    src: FirebaseIc 
+  },
+  { 
+    name: 'DeepSeek', 
+    desc: 'AI chatbot for personalized nutritional guidance and meal plans.', 
+    src: DeepSeekIc 
+  },
+  { 
+    name: 'Gemini', 
+    desc: 'Enables real-time food recognition via camera.', 
+    src: GeminiIc 
+  },
+  { 
+    name: 'FatSecret', 
+    desc: 'Provides a wide volume of food database containing nutritional facts.', 
+    src: FatSecretIc 
+  },
+];
+
+function TechStack() {
+  const duplicatedTech = [...technologies, ...technologies];
+
+  return (
+    <div className='h-auto bg-main-bg/98 py-10 sm:py-16 md:py-20 lg:py-25 xl:py-30 overflow-hidden'>
+      <h1 className='text-3xl sm:text-4xl md:text-5xl mb-8 sm:mb-10 md:mb-12 lg:mb-15 text-center px-4'>
+        Built with Modern Technology
+      </h1>
+
+      {/* Mobile: Static Grid */}
+      <div className='md:hidden px-4 sm:px-6'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6'>
+          {technologies.map((tech, index) => (
+            <div 
+              key={index}
+              className='border-2 border-header-border bg-main-bg/95 p-4 sm:p-6 rounded-xl sm:rounded-2xl 
+                         transition-transform duration-300 ease-in-out hover:scale-[1.02] hover:bg-main-bg/12'
+            >
+              <div className='flex flex-col items-center text-center'>
+                <img 
+                  src={tech.src}  
+                  alt={tech.name} 
+                  className='h-16 sm:h-20 mb-4 sm:mb-6' 
+                />
+                
+                <h1 className='text-xl sm:text-2xl mb-3 sm:mb-4 font-semibold'>
+                  {tech.name}
+                </h1>
+                
+                <h2 className='text-base sm:text-lg text-[#666]'>
+                  {tech.desc}
+                </h2>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop/Tablet: Scrolling Animation */}
+      <div className='hidden md:block group overflow-hidden p-4 sm:p-6 md:p-8 lg:p-10'>
+        <div className='flex animate-scroll group-hover:pause'>
+          {duplicatedTech.map((tech, index) => (
+            <div 
+              key={index}
+              className='shrink-0 w-[320px] lg:w-[360px] xl:w-[400px] 2xl:w-112.5 mx-4 lg:mx-5 xl:mx-6 
+                         my-4 lg:my-5 border-2 border-header-border bg-main-bg/95 p-6 lg:p-8 xl:p-10 
+                         rounded-2xl transition-transform duration-300 ease-in-out 
+                         hover:scale-[1.05] lg:hover:scale-[1.08] xl:hover:scale-110 hover:bg-main-bg/12 cursor-pointer'
+            >
+              <div className='flex flex-col items-center text-center'>
+                <img 
+                  src={tech.src}  
+                  alt={tech.name} 
+                  className='h-20 lg:h-22 xl:h-24 2xl:h-26 mb-6 lg:mb-8 xl:mb-10' 
+                />
+                
+                <h1 className='text-2xl lg:text-3xl xl:text-4xl mb-4 lg:mb-5 font-semibold'>
+                  {tech.name}
+                </h1>
+                
+                <h2 className='text-lg lg:text-xl xl:text-2xl text-[#666]'>
+                  {tech.desc}
+                </h2>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default TechStack;
