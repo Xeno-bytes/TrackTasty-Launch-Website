@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom';
 import './index.css'
+
 import icon from './assets/logos/Tracktasty-logo-long.png'
 import Modal from './Modal.jsx' // Add this import
 
@@ -258,11 +260,11 @@ function Footer() {
                   |
                 </p>
 
-                <a href="/download">
+                <Link to="/download">
                   <button className='text-lg md:text-xl text-button-color hover:text-button-color/80 duration-300 ease-in-out transition-colors cursor-pointer whitespace-nowrap'>
                     Download
                   </button>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

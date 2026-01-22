@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom';
 import './index.css'
 
 import FrontImage from './assets/web-images/tracktasty_frontpage.jpg'
@@ -22,11 +23,11 @@ function Front({ id }) {
         </h2>
 
         <div className='flex justify-center lg:justify-start mt-4'>
-          <a href="/download">
+          <Link to="/download">
             <button className='border-2 border-transparent bg-primary px-8 sm:px-10 py-4 rounded-4xl text-xl sm:text-2xl text-white cursor-pointer shadow-primary-border/30 shadow-sm transition-all duration-300 ease-in-out hover:bg-primary/70 hover:shadow-lg hover:-translate-y-1 active:translate-y-0' >
               Download APK
             </button>
-          </a>
+          </Link>
         </div>
       </div>
       

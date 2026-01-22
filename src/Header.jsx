@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom';
 import './index.css'
 
 import Icon from './assets/logos/Tracktasty-logo-long.png'
@@ -31,7 +32,7 @@ function Header() {
                         <a href="/#HowItWorksPage">How it Works</a>
                     </li>
                     <li className="transition-all duration-300 ease-in-out hover:text-title-text/70 hover:-translate-y-1">
-                        <a href="/download">Download</a>
+                        <Link to="/download">Download</Link>
                     </li>
                 </ul>
             </nav>

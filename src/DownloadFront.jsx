@@ -17,7 +17,7 @@ function DownloadFront({ id }) {
             Download the latest version of the application released 2 months ago.
         </h2>
 
-        <a href="/download" className='mt-2 sm:mt-4'>
+        <a href="https://htszukb71pz22ac1.public.blob.vercel-storage.com/tracktasty-v.1.1.apk" download="TrackTasty-v.1.1.apk" className='mt-2 sm:mt-4'>
           <button className='border-2 border-transparent bg-primary px-6 sm:px-8 md:px-10 py-3 sm:py-4 rounded-4xl text-lg sm:text-xl md:text-2xl text-white cursor-pointer shadow-primary-border/30 shadow-sm transition-all duration-300 ease-in-out hover:bg-primary/70 hover:shadow-lg hover:-translate-y-1 active:translate-y-0' >
             Download APK
           </button>
