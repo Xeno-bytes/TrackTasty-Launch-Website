@@ -16,24 +16,24 @@ function HowItWorks({ id }) {
   const steps = [
     {
       id: 1,
-      src: [Step1, Step2], // Alternates between Step1 image and Step2 image
+      src: [Step1, Step2],
       title: 'Download & Register',
       description: 'Install the APK and quickly set up your account to get started.',
-      duration: 8000,
+      duration: 4000,
     },
     {
       id: 2,
       src: Step3,
       title: 'Personalize Your Plan',
       description: 'Set your dietary preferences, health targets, and macro goals.',
-      duration: 7000,
+      duration: 15000,
     },
     {
       id: 3,
       src: Step4,
       title: 'Log Meals Effortlessly',
       description: 'Track nutrients through photo recognition, database search, or AI assistance.',
-      duration: 12000,
+      duration: 5000,
     },
     {
       id: 4,
@@ -44,7 +44,6 @@ function HowItWorks({ id }) {
     },
   ];
 
-  // Alternates images for Step 1
   useEffect(() => {
     if (activeStep !== 0) {
       setSubStepIndex(0);
@@ -75,29 +74,27 @@ function HowItWorks({ id }) {
     : currentStepObj.src;
 
   return (
-    <section id={id} className="w-full bg-main-bg/98 text-[#FCEEEF] py-20 lg:py-28 border-y border-white/5 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
+  <section id={id} className="w-full bg-main-bg/98 text-[#FCEEEF] py-20 lg:py-28 border-y border-white/5 scroll-mt-20">
+    <div className="max-w-7xl mx-auto px-6 sm:px-10">
+      
+      {/* Interactive Layout */}
+      <AnimatedContainer className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        {/* Header */}
-        <AnimatedContainer className="text-center max-w-2xl mx-auto mb-16 space-y-5">
-          <AnimatedItem>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+        {/* Step Tabs Column with Header integrated at top */}
+        <div className="lg:col-span-5 flex flex-col space-y-6">
+          
+          {/* Header */}
+          <div className="space-y-3">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl text-[#FCEEEF] font-extrabold tracking-tight">
               How It <span className="text-[#FF7580]">Works</span>
             </h2>
-          </AnimatedItem>
-
-          <AnimatedItem>
-            <p className="text-lg sm:text-xl text-[#B3A6A8]">
+            <p className="text-lg text-[#B3A6A8]">
               Experience smart nutrition tracking in four simple steps
             </p>
-          </AnimatedItem>
-        </AnimatedContainer>
+          </div>
 
-        {/* Interactive Layout */}
-        <AnimatedContainer className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Step Tabs */}
-          <div className="lg:col-span-5 flex flex-col space-y-3">
+          {/* Step Buttons */}
+          <div className="flex flex-col space-y-3">
             {steps.map((step, index) => {
               const isActive = activeStep === index;
               return (
@@ -144,35 +141,37 @@ function HowItWorks({ id }) {
             })}
           </div>
 
-          {/* Vertical Mobile Phone Container */}
-          <div className="lg:col-span-7 flex justify-center items-center relative">
-            
-            <div className="absolute w-72 h-72 bg-[#FF7580]/15 rounded-full blur-3xl pointer-events-none"></div>
+        </div>
 
-            <div className="relative w-full max-w-[320px] sm:max-w-90 p-3 sm:p-4 rounded-[2.5rem] bg-white/3 border border-white/10 shadow-2xl backdrop-blur-md">
-              <div className="relative w-full aspect-9/18 rounded-2xl overflow-hidden bg-[#131112]">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={`${activeStep}-${subStepIndex}`}
-                    src={activeImage}
-                    alt={currentStepObj.title}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.02 }}
-                    transition={{ duration: 0.4, ease: 'easeOut' }}
-                    className="w-full h-full object-cover rounded-2xl"
-                  />
-                </AnimatePresence>
-              </div>
+        {/* Vertical Mobile Phone Container */}
+        <div className="group lg:col-span-7 flex justify-center items-center relative">
+          
+          {/* Glow Element */}
+          <div className="absolute w-72 h-72 bg-[#FF7580]/15 rounded-full blur-3xl pointer-events-none transition-all duration-500 group-hover:bg-[#FF7580]/40 group-hover:scale-125"></div>
+
+          <div className="relative w-full max-w-[320px] sm:max-w-90 p-3 sm:p-4 rounded-[2.5rem] bg-white/3 border border-white/10 shadow-2xl backdrop-blur-md">
+            <div className="relative w-full aspect-9/18 rounded-2xl overflow-hidden bg-[#131112]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={`${activeStep}-${subStepIndex}`}
+                  src={activeImage}
+                  alt={currentStepObj.title}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.02 }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
+                  className="w-full h-full object-cover rounded-2xl"
+                />
+              </AnimatePresence>
             </div>
-
           </div>
 
-        </AnimatedContainer>
+        </div>
 
-      </div>
-    </section>
-  );
+      </AnimatedContainer>
+    </div>
+  </section>
+);
 }
 
 export default HowItWorks;

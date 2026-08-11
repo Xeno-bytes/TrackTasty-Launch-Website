@@ -37,7 +37,7 @@ function About({ id }) {
 
   return (
     <div id={id} className="scroll-mt-24 text-[#FCEEEF]">
-      {/* First Section: About Project (Slightly Lighter Tone for Contrast) */}
+      {/* First Section: About Project  */}
       <div className="h-auto bg-main-bg/98 px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20 2xl:px-80 py-8 sm:py-12 md:py-16 lg:py-20 xl:py-25 2xl:py-30 border-y border-white/5">
         <AnimatedContainer>
           <AnimatedItem>
@@ -82,16 +82,15 @@ function About({ id }) {
           {/* Features Grid */}
           <div className="flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-16 2xl:gap-20">        
             {features.map((feature) => (
-              <AnimatedItem key={feature.id} className="w-full sm:w-[45%] lg:w-[30%] xl:w-[280px] 2xl:w-96">
-                <div className="flex flex-col items-center text-center px-4 sm:px-2">
-                  {/* Circle Badge */}
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 aspect-square flex items-center justify-center border-4 sm:border-5 md:border-6 border-[#FF7580]/30 rounded-full bg-[#FF7580]/10 shadow-lg shadow-[#FF7580]/10">
-                    <p className="text-[24pt] sm:text-[28pt] md:text-[32pt] lg:text-[36pt] leading-none">
+              <AnimatedItem key={feature.id} className="w-full sm:w-[45%] lg:w-[30%] xl:w-70 2xl:w-96">
+                <div className="group flex flex-col items-center text-center px-4 sm:px-2 cursor-pointer">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 aspect-square flex items-center justify-center border-4 sm:border-5 md:border-6 border-[#FF7580]/30 rounded-full bg-[#FF7580]/10 shadow-lg shadow-[#FF7580]/10 transition-all duration-300 ease-out group-hover:scale-110 group-hover:border-[#FF7580] group-hover:bg-[#FF7580]/20 group-hover:shadow-[#FF7580]/30">
+                    <p className="text-[24pt] sm:text-[28pt] md:text-[32pt] lg:text-[36pt] leading-none transition-transform duration-300 ease-out group-hover:scale-125">
                       {feature.icon}
                     </p>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl md:text-3xl mt-4 sm:mt-5 md:mt-6 font-semibold text-[#FCEEEF]">
+                  <h3 className="text-xl sm:text-2xl md:text-3xl mt-4 sm:mt-5 md:mt-6 font-semibold text-[#FCEEEF] transition-colors duration-300 group-hover:text-[#FF7580]">
                     {feature.title}
                   </h3>
 

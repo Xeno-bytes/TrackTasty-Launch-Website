@@ -98,18 +98,18 @@ function Footer() {
   const termsContent = `
     <div class="space-y-6">      
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">1. ACCEPTANCE OF TERMS</h4>
-        <p class="text-[#666]">By accessing or using TrackTasty ("the App"), you agree to be bound by these Terms and Conditions. If you do not agree to all terms, please discontinue use immediately. Continued use constitutes acceptance of any modifications.</p>
+        <h4 class="text-lg font-semibold text-primary">1. ACCEPTANCE OF TERMS</h4>
+        <p class="text-[#9b9a9a]">By accessing or using TrackTasty ("the App"), you agree to be bound by these Terms and Conditions. If you do not agree to all terms, please discontinue use immediately. Continued use constitutes acceptance of any modifications.</p>
       </div>
       
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">2. SERVICE DESCRIPTION</h4>
-        <p class="text-[#666]">TrackTasty is a macro-nutrient tracking application designed to help beginners monitor food intake, calculate nutritional requirements, and support weight management goals. The App provides personalized macro calculations based on user-provided information including age, gender assigned at birth, weight, height, activity level, weight goals, dietary preferences, and allergies.</p>
+        <h4 class="text-lg font-semibold text-primary">2. SERVICE DESCRIPTION</h4>
+        <p class="text-[#9b9a9a]">TrackTasty is a macro-nutrient tracking application designed to help beginners monitor food intake, calculate nutritional requirements, and support weight management goals. The App provides personalized macro calculations based on user-provided information including age, gender assigned at birth, weight, height, activity level, weight goals, dietary preferences, and allergies.</p>
       </div>
       
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">3. USER GUIDELINES</h4>
-        <ul class="text-[#666] list-disc pl-5 space-y-1">
+        <h4 class="text-lg font-semibold text-primary">3. USER GUIDELINES</h4>
+        <ul class="text-[#9b9a9a] list-disc pl-5 space-y-1">
           <li>You must provide accurate and complete information for macro calculations</li>
           <li>You agree to use the App only for lawful purposes</li>
           <li>You must be at least 14 years old to use the App</li>
@@ -118,38 +118,38 @@ function Footer() {
       </div>
       
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">4. MEDICAL DISCLAIMER</h4>
-        <p class="text-[#666]">TrackTasty provides nutritional information and tracking tools for informational purposes only. The App is not intended to diagnose, treat, cure, or prevent any disease or health condition. Always consult with a qualified healthcare professional before making significant changes to your diet or exercise routine. The macro calculations are estimates and should be used as guidelines rather than strict prescriptions.</p>
+        <h4 class="text-lg font-semibold text-primary">4. MEDICAL DISCLAIMER</h4>
+        <p class="text-[#9b9a9a]">TrackTasty provides nutritional information and tracking tools for informational purposes only. The App is not intended to diagnose, treat, cure, or prevent any disease or health condition. Always consult with a qualified healthcare professional before making significant changes to your diet or exercise routine. The macro calculations are estimates and should be used as guidelines rather than strict prescriptions.</p>
       </div>
       
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">5. DATA COLLECTION AND PRIVACY</h4>
-        <p class="text-[#666]">We collect personal information (such as your preferences and app usage) to provide and improve our services. Your data is stored securely and handled according to our Privacy Policy. By using TrackTasty, you agree to the collection and processing of your data as described in our Privacy Policy. We comply with the Data Privacy Act of 2012 (Republic Act No. 10173) and ensure that your personal information is collected, used, and protected in accordance with Philippine data privacy laws.</p>
+        <h4 class="text-lg font-semibold text-primary">5. DATA COLLECTION AND PRIVACY</h4>
+        <p class="text-[#9b9a9a]">We collect personal information (such as your preferences and app usage) to provide and improve our services. Your data is stored securely and handled according to our Privacy Policy. By using TrackTasty, you agree to the collection and processing of your data as described in our Privacy Policy. We comply with the Data Privacy Act of 2012 (Republic Act No. 10173) and ensure that your personal information is collected, used, and protected in accordance with Philippine data privacy laws.</p>
       </div>
       
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">6. INTELLECTUAL PROPERTY</h4>
-        <p class="text-[#666]">All content, features, and functionality developed by us for the TrackTasty application are owned by us and are protected by international copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, or create derivative works of our proprietary content without our explicit permission.</p>
-        <p class="text-[#666]">However, the application utilizes data and services provided by third-party APIs, including but not limited to Gemini API (Google), FatSecret Platform (FatSecret), and DeepSeek API (DeepSeek). The use of any content, data, or functionality provided by these third-party APIs is governed by their respective terms of service and intellectual property policies. You acknowledge and agree that we are not the owners of this third-party content and are not responsible for your use of it.</p>
+        <h4 class="text-lg font-semibold text-primary">6. INTELLECTUAL PROPERTY</h4>
+        <p class="text-[#9b9a9a]">All content, features, and functionality developed by us for the TrackTasty application are owned by us and are protected by international copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, or create derivative works of our proprietary content without our explicit permission.</p>
+        <p class="text-[#9b9a9a]">However, the application utilizes data and services provided by third-party APIs, including but not limited to Gemini API (Google), FatSecret Platform (FatSecret), and DeepSeek API (DeepSeek). The use of any content, data, or functionality provided by these third-party APIs is governed by their respective terms of service and intellectual property policies. You acknowledge and agree that we are not the owners of this third-party content and are not responsible for your use of it.</p>
       </div>
       
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">7. LIMITATION OF LIABILITY</h4>
-        <p class="text-[#666]">TrackTasty and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the App. This includes but is not limited to errors in macro calculations, nutritional information, or any health-related outcomes.</p>
+        <h4 class="text-lg font-semibold text-primary">7. LIMITATION OF LIABILITY</h4>
+        <p class="text-[#9b9a9a]">TrackTasty and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the App. This includes but is not limited to errors in macro calculations, nutritional information, or any health-related outcomes.</p>
       </div>
       
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">8. MODIFICATIONS TO TERMS</h4>
-        <p class="text-[#666]">We reserve the right to modify these Terms and Conditions at any time. Continued use of the App after changes constitutes acceptance of the modified terms. Users will be notified of significant changes through the App or via email.</p>
+        <h4 class="text-lg font-semibold text-primary">8. MODIFICATIONS TO TERMS</h4>
+        <p class="text-[#9b9a9a]">We reserve the right to modify these Terms and Conditions at any time. Continued use of the App after changes constitutes acceptance of the modified terms. Users will be notified of significant changes through the App or via email.</p>
       </div>
       
       <div class="space-y-4">
-        <h4 class="text-lg font-semibold">9. TERMINATION</h4>
-        <p class="text-[#666]">We may terminate or suspend your access to TrackTasty immediately, without prior notice, for conduct that we believe violates these Terms or is harmful to other users or the App's operation.</p>
+        <h4 class="text-lg font-semibold text-primaryd">9. TERMINATION</h4>
+        <p class="text-[#9b9a9a]">We may terminate or suspend your access to TrackTasty immediately, without prior notice, for conduct that we believe violates these Terms or is harmful to other users or the App's operation.</p>
       </div>
       
       <div class="text-center pt-4 border-t">
-        <p class="text-[#666] italic">By using TrackTasty, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.</p>
+        <p class="text-[#9b9a9a] italic">By using TrackTasty, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.</p>
       </div>
     </div>
   `
@@ -175,7 +175,7 @@ function Footer() {
                   <h4 className="text-lg font-semibold text-primary-text">
                     Q: {item.question}
                   </h4>
-                  <p className="text-[#666] whitespace-pre-line">
+                  <p className="text-[#9b9a9a] whitespace-pre-line">
                     A: {item.answer}
                   </p>
                 </div>

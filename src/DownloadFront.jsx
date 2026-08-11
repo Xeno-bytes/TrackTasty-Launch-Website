@@ -1,29 +1,37 @@
-import { useState } from 'react'
-import './index.css'
+import { AnimatedContainer, AnimatedItem } from './components/AnimatedSection';
+import './index.css';
 
 function DownloadFront({ id }) {
-  const [count, setCount] = useState(0)
-
   return (
-    <div 
-      id={id} 
-      className='min-h-screen flex flex-col justify-center items-center bg-main-bg/98 text-center px-4 sm:px-6 md:px-10 lg:px-20 py-8 sm:py-10 md:py-12 lg:py-16 gap-4 sm:gap-5 md:gap-6 scroll-mt-24'
-    >
-        <h1 className='text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-4 sm:mb-5 md:mb-6 lg:mb-7 leading-tight sm:leading-snug md:leading-normal'>
-            Your <span className='text-primary'>Personal Guide</span> to Understanding Exactly What Your Body Needs.
-        </h1>
+    <section id={id} className="w-full bg-[#131112] text-[#FCEEEF] scroll-mt-20">
+      <AnimatedContainer className="min-h-[95vh] flex flex-col justify-center items-center text-center px-6 sm:px-10 lg:px-16 py-16 sm:py-20 max-w-5xl mx-auto">
+        
+        <AnimatedItem>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-[#FCEEEF] mb-6">
+            Your <span className="text-[#FF7580]">Personal Guide</span> to Understanding Exactly What Your Body Needs.
+          </h1>
+        </AnimatedItem>
 
-        <h2 className='text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8 md:mb-9 lg:mb-10 px-2 sm:px-4 md:px-0 max-w-4xl leading-relaxed'>
-            Download the latest version of the application released 2 months ago.
-        </h2>
+        <AnimatedItem>
+          <p className="text-lg sm:text-xl text-[#B3A6A8] max-w-3xl mx-auto leading-relaxed mb-8">
+            Download the latest version of the application released few months ago.
+          </p>
+        </AnimatedItem>
 
-        <a href="https://htszukb71pz22ac1.public.blob.vercel-storage.com/tracktasty-v.1.1.apk" download="TrackTasty-v.1.1.apk" className='mt-2 sm:mt-4'>
-          <button className='border-2 border-transparent bg-primary px-6 sm:px-8 md:px-10 py-3 sm:py-4 rounded-4xl text-lg sm:text-xl md:text-2xl text-white cursor-pointer shadow-primary-border/30 shadow-sm transition-all duration-300 ease-in-out hover:bg-primary/70 hover:shadow-lg hover:-translate-y-1 active:translate-y-0' >
-            Download APK
-          </button>
-        </a>
-    </div>
-  )
+        <AnimatedItem>
+          <a 
+            href="https://htszukb71pz22ac1.public.blob.vercel-storage.com/tracktasty-v.1.1.apk" 
+            download="TrackTasty-v.1.1.apk"
+          >
+            <button className="px-8 py-3.5 rounded-full bg-[#FF8C95] hover:bg-[#FF7580] text-white font-semibold text-lg sm:text-xl shadow-lg shadow-[#FF7580]/25 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+              Download APK
+            </button>
+          </a>
+        </AnimatedItem>
+
+      </AnimatedContainer>
+    </section>
+  );
 }
 
-export default DownloadFront
+export default DownloadFront;

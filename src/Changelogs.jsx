@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import './index.css'
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatedContainer, AnimatedItem } from './components/AnimatedSection';
+import './index.css';
 
 const changelogData = [
   {
@@ -127,65 +129,73 @@ function Changelogs({ id }) {
 
   return (
     <div id={id} className='min-h-screen bg-main-bg/95 px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20 py-6 sm:py-8 md:py-10 lg:py-12 scroll-mt-24'>
-      <div className='max-w-4xl lg:max-w-6xl mx-auto'>
-        <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-6 sm:mt-8 md:mt-10 mb-8 sm:mb-10 md:mb-12 text-primary font-bold'>
-          Change Logs
-        </h1>
+      <AnimatedContainer className='max-w-4xl lg:max-w-6xl mx-auto'>
+        <AnimatedItem>
+          <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-6 sm:mt-8 md:mt-10 mb-8 sm:mb-10 md:mb-12 text-primary font-bold'>
+            Change Logs
+          </h1>
+        </AnimatedItem>
 
         <div className='space-y-6 sm:space-y-8 md:space-y-10'>
-          {displayedChangelogs.map((log, index) => (
-            <div 
-              key={`${log.version}-${log.date}`} 
-              className='mb-4 sm:mb-6 md:mb-8 p-4 sm:p-5 md:p-6 rounded-lg bg-white/5 hover:bg-white/10 transition-colors duration-300'
-            >
-              <h2 className='text-xl sm:text-2xl md:text-3xl text-primary-light mb-3 sm:mb-4 font-semibold'>
-                {log.version} - {log.date}
-              </h2>
+          <AnimatePresence mode="sync">
+            {displayedChangelogs.map((log) => (
+              <motion.div 
+                key={`${log.version}-${log.date}`} 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+                className='mb-4 sm:mb-6 md:mb-8 p-4 sm:p-5 md:p-6 rounded-lg bg-white/5 hover:bg-white/10 transition-colors duration-300'
+              >
+                <h2 className='text-xl sm:text-2xl md:text-3xl text-primary-light mb-3 sm:mb-4 font-semibold'>
+                  {log.version} - {log.date}
+                </h2>
 
-              <ul className='text-gray-400 sm:text-gray-500 list-disc pl-5 sm:pl-6 md:pl-7 space-y-2 sm:space-y-3'>
-                {log.changes.map((change, changeIndex) => (
-                  <li 
-                    key={changeIndex} 
-                    className='text-base sm:text-lg md:text-xl leading-relaxed'
-                  >
-                    {change}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                <ul className='text-gray-400 sm:text-gray-500 list-disc pl-5 sm:pl-6 md:pl-7 space-y-2 sm:space-y-3'>
+                  {log.changes.map((change, changeIndex) => (
+                    <li 
+                      key={changeIndex} 
+                      className='text-base sm:text-lg md:text-xl leading-relaxed'
+                    >
+                      {change}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
 
-        {/* Show More/Less buttons if there are many changelogs */}
+        {/* Show More/Less buttons */}
         {changelogData.length > INITIAL_VISIBLE_COUNT && (
-          <div className='mt-10 sm:mt-12 md:mt-16 flex justify-center'>
+          <AnimatedItem className='mt-10 sm:mt-12 md:mt-16 flex justify-center'>
             {visibleCount < changelogData.length ? (
               <button
                 onClick={showMore}
-                className='px-6 sm:px-8 py-3 sm:py-4 bg-primary hover:bg-primary/80 text-white rounded-full text-lg sm:text-xl font-medium transition-all duration-300 ease-in-out hover:scale-105 active:scale-95'
+                className='px-8 py-3.5 rounded-full bg-[#FF8C95] hover:bg-[#FF7580] text-white font-semibold text-lg sm:text-xl shadow-lg shadow-[#FF7580]/25 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer'
               >
                 Show All Changelogs
               </button>
             ) : (
               <button
                 onClick={showLess}
-                className='px-6 sm:px-8 py-3 sm:py-4 bg-gray-600 hover:bg-gray-700 text-white rounded-full text-lg sm:text-xl font-medium transition-all duration-300 ease-in-out hover:scale-105 active:scale-95'
+                className='px-8 py-3.5 rounded-full bg-gray-600 hover:bg-gray-700 text-white font-semibold text-lg sm:text-xl shadow-lg shadow-gray-700/25 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer'
               >
                 Show Less
               </button>
             )}
-          </div>
+          </AnimatedItem>
         )}
 
         {/* Version counter */}
-        <div className='mt-8 sm:mt-10 md:mt-12 text-center'>
+        <AnimatedItem className='mt-8 sm:mt-10 md:mt-12 text-center'>
           <p className='text-gray-400 text-sm sm:text-base md:text-lg'>
             Showing {displayedChangelogs.length} of {changelogData.length} versions
           </p>
-        </div>
-      </div>
+        </AnimatedItem>
+      </AnimatedContainer>
     </div>
   )
 }
 
-export default Changelogs
+export default Changelogs;
