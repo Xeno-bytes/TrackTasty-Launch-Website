@@ -1,46 +1,53 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom';
-import './index.css'
+import { AnimatedContainer, AnimatedItem } from './components/AnimatedSection';
+import './index.css';
 
-import FrontImage from './assets/web-images/tracktasty_frontpage.jpg'
+import FrontImage from './assets/web-images/tracktasty_frontpage.jpg';
 
 function Front({ id }) {
-  const [count, setCount] = useState(0)
-
   return (
-    <div 
-      id={id} 
-      className='min-h-[85vh] bg-main-bg/98 flex flex-col lg:flex-row items-center px-6 sm:px-10 lg:px-16 xl:px-20 py-8 sm:py-10 lg:py-12 scroll-mt-24'
-    >
-      {/* Text Content */}
-      <div className='w-full lg:w-1/2 lg:pr-10 xl:pr-16'>
-        <h1 className='mb-6 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight sm:leading-snug lg:leading-normal text-center lg:text-left'>
-          AI-Powered <span className='text-primary'>Nutrition Tracking</span> Made Easy
-        </h1>
+    <section id={id} className="w-full bg-[#131112] text-[#FCEEEF] scroll-mt-20">
+      <AnimatedContainer className="min-h-[90vh] flex flex-col lg:flex-row items-center justify-between px-6 sm:px-10 lg:px-16 xl:px-20 py-12 gap-12 max-w-7xl mx-auto">
+        
+        {/* Text Content */}
+        <div className="w-full lg:w-1/2 text-center lg:text-left space-y-6">
+          <AnimatedItem>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-[#FCEEEF]">
+              AI-Powered <span className="text-[#FF7580]">Nutrition Tracking</span> Made Easy
+            </h1>
+          </AnimatedItem>
 
-        <h2 className='text-xl sm:text-2xl lg:text-2xl xl:text-3xl mb-8 sm:mb-10 text-[#666] leading-relaxed text-center lg:text-left'>
-          Simplify healthy eating with intelligent food recognition, personalized guidance, and body composition forecasting.
-        </h2>
+          <AnimatedItem>
+            <p className="text-lg sm:text-xl text-[#B3A6A8] max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              Simplify healthy eating with intelligent food recognition, personalized guidance, and body composition forecasting.
+            </p>
+          </AnimatedItem>
 
-        <div className='flex justify-center lg:justify-start mt-4'>
-          <Link to="/download">
-            <button className='border-2 border-transparent bg-primary px-8 sm:px-10 py-4 rounded-4xl text-xl sm:text-2xl text-white cursor-pointer shadow-primary-border/30 shadow-sm transition-all duration-300 ease-in-out hover:bg-primary/70 hover:shadow-lg hover:-translate-y-1 active:translate-y-0' >
-              Download APK
-            </button>
-          </Link>
+          <AnimatedItem>
+            <div className="pt-2 flex justify-center lg:justify-start">
+              <Link to="/download">
+                <button className="px-8 py-3.5 rounded-full bg-[#FF8C95] hover:bg-[#FF7580] text-white font-semibold text-lg shadow-lg shadow-[#FF7580]/25 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+                  Download APK
+                </button>
+              </Link>
+            </div>
+          </AnimatedItem>
         </div>
-      </div>
-      
-      {/* Image */}
-      <div className='w-full lg:w-1/2 mt-10 lg:mt-0 lg:pl-8 xl:pl-12 flex justify-center'>
-        <img 
-          className='w-full max-w-md sm:max-w-lg lg:max-w-xl xl:max-w-2xl border-4 sm:border-5 border-white rounded-3xl sm:rounded-4xl shadow-xl'
-          src={FrontImage} 
-          alt="TrackTasty App Interface" 
-        />
-      </div>
-    </div>
-  )
+        
+        {/* App Screenshot Container */}
+        <AnimatedItem className="w-full lg:w-1/2 flex justify-center">
+          <div className="relative p-3 sm:p-4 rounded-[2.5rem] bg-white/5 border border-white/10 shadow-2xl backdrop-blur-sm">
+            <img 
+              className="w-full max-w-md lg:max-w-lg rounded-2xl border border-white/10 object-cover shadow-lg"
+              src={FrontImage} 
+              alt="TrackTasty App Interface" 
+            />
+          </div>
+        </AnimatedItem>
+
+      </AnimatedContainer>
+    </section>
+  );
 }
 
-export default Front
+export default Front;

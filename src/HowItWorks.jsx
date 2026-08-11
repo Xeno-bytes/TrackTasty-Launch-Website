@@ -1,204 +1,178 @@
-import { useState, useEffect, useRef } from 'react'
-import './index.css'
-import Step1 from './assets/web-images/tracktasty-step1.png'
-import Step2 from './assets/web-images/tracktasty-step2.jpg'
-import Step3 from './assets/web-images/tracktasty-step3.gif'
-import Step4 from './assets/web-images/tracktasty-step4.gif'
-import Step5 from './assets/web-images/tracktasty-step5.gif'
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatedContainer, AnimatedItem } from './components/AnimatedSection';
+import './index.css';
+
+import Step1 from './assets/web-images/tracktasty-step1.png';
+import Step2 from './assets/web-images/tracktasty-step2.jpg';
+import Step3 from './assets/web-images/tracktasty-step3.gif';
+import Step4 from './assets/web-images/tracktasty-step4.gif';
+import Step5 from './assets/web-images/tracktasty-step5.gif';
 
 function HowItWorks({ id }) {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [slidesToShow, setSlidesToShow] = useState(3)
-  const [isAnimating, setIsAnimating] = useState(false)
-  const containerRef = useRef(null)
-
-  const link = "https://media.discordapp.net/attachments/721966700219727873/1424300138540564572/Screenshot_20251005_153943_com.android.chrome.jpg?ex=696b3cdf&is=6969eb5f&hm=bd8420d6e1f5d1dbb8baee846d7c74e94a8332b822497de59d32359ec6eedde5&=&format=webp&width=161&height=350";
+  const [activeStep, setActiveStep] = useState(0);
+  const [subStepIndex, setSubStepIndex] = useState(0);
 
   const steps = [
     {
       id: 1,
-      src: Step1,
+      src: [Step1, Step2], // Alternates between Step1 image and Step2 image
       title: 'Download & Register',
-      description: 'Install the APK and register an account within the app.',
+      description: 'Install the APK and quickly set up your account to get started.',
+      duration: 8000,
     },
     {
       id: 2,
-      src: Step2,
+      src: Step3,
       title: 'Personalize Your Plan',
-      description: 'Set dietary preferences, allergies and macro targets.',
+      description: 'Set your dietary preferences, health targets, and macro goals.',
+      duration: 7000,
     },
     {
       id: 3,
-      src: Step3,
-      title: 'Start Your Journey',
-      description: 'Log meals, chat with AI, and monitor your progress.',
+      src: Step4,
+      title: 'Log Meals Effortlessly',
+      description: 'Track nutrients through photo recognition, database search, or AI assistance.',
+      duration: 12000,
     },
     {
       id: 4,
-      src: Step4,
-      title: 'Personalize Your Plan',
-      description: 'Set dietary preferences, allergies and macro targets.',
-    },
-    {
-      id: 5,
       src: Step5,
-      title: 'Start Your Journey',
-      description: 'Log meals, chat with AI, and monitor your progress.',
+      title: 'Track Your Progress',
+      description: 'Monitor body composition forecasts and unlock achievement badges.',
+      duration: 8000,
     },
-  ]
+  ];
 
-  // Handle responsive slides
+  // Alternates images for Step 1
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 768) {
-        setSlidesToShow(1)
-      } else if (window.innerWidth < 1024) {
-        setSlidesToShow(2)
-      } else {
-        setSlidesToShow(3)
-      }
+    if (activeStep !== 0) {
+      setSubStepIndex(0);
+      return;
     }
 
-    handleResize()
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
+    const subInterval = setInterval(() => {
+      setSubStepIndex((prev) => (prev === 0 ? 1 : 0));
+    }, 4000);
 
-  const handleNext = () => {
-    if (isAnimating) return
-    setIsAnimating(true)
-    setCurrentIndex((prev) => (prev + 1) % steps.length)
-    setTimeout(() => setIsAnimating(false), 500)
-  }
+    return () => clearInterval(subInterval);
+  }, [activeStep]);
 
-  const handlePrev = () => {
-    if (isAnimating) return
-    setIsAnimating(true)
-    setCurrentIndex((prev) => (prev - 1 + steps.length) % steps.length)
-    setTimeout(() => setIsAnimating(false), 500)
-  }
+  // Step slideshow timer
+  useEffect(() => {
+    const currentDuration = steps[activeStep].duration || 8000;
+    
+    const timer = setTimeout(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, currentDuration);
 
-  const getVisibleCards = () => {
-    const cards = []
-    for (let i = 0; i < slidesToShow; i++) {
-      const index = (currentIndex + i) % steps.length
-      cards.push(steps[index])
-    }
-    return cards
-  }
+    return () => clearTimeout(timer);
+  }, [activeStep, steps]);
 
-  const getCardWidth = () => {
-    switch(slidesToShow) {
-      case 1:
-        return 'w-full'
-      case 2:
-        return 'w-[calc(50%-48px)]'
-      case 3:
-        return 'w-[calc(33.333%-64px)]'
-      default:
-        return 'w-[calc(33.333%-64px)]'
-    }
-  }
+  const currentStepObj = steps[activeStep];
+  const activeImage = Array.isArray(currentStepObj.src)
+    ? currentStepObj.src[subStepIndex]
+    : currentStepObj.src;
 
   return (
-    <div id={id} className='min-h-screen bg-main-bg/95 px-8 py-16 scroll-mt-24'>
-      <h1 className='text-5xl mb-6 text-center font-bold'>
-        How it Works
-      </h1>
+    <section id={id} className="w-full bg-main-bg/98 text-[#FCEEEF] py-20 lg:py-28 border-y border-white/5 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10">
+        
+        {/* Header */}
+        <AnimatedContainer className="text-center max-w-2xl mx-auto mb-16 space-y-5">
+          <AnimatedItem>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              How It <span className="text-[#FF7580]">Works</span>
+            </h2>
+          </AnimatedItem>
 
-      <h2 className='text-xl mb-12 text-center'>
-        Start tracking your nutrition in three simple steps
-      </h2>
+          <AnimatedItem>
+            <p className="text-lg sm:text-xl text-[#B3A6A8]">
+              Experience smart nutrition tracking in four simple steps
+            </p>
+          </AnimatedItem>
+        </AnimatedContainer>
 
-      {/* Card Slider Container */}
-      <div className='relative max-w-6xl mx-auto px-16'>
-        {/* Navigation Button - Previous */}
-        <button 
-          onClick={handlePrev}
-          disabled={isAnimating}
-          className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center rounded-full bg-primary text-primary-text hover:bg-primary/80 ease-in-out duration-300 transition-all text-2xl ${
-            isAnimating ? 'opacity-50 cursor-not-allowed' : ''
-          }`}
-          aria-label="Previous slide"
-        >
-          &lt;
-        </button>
+        {/* Interactive Layout */}
+        <AnimatedContainer className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* Step Tabs */}
+          <div className="lg:col-span-5 flex flex-col space-y-3">
+            {steps.map((step, index) => {
+              const isActive = activeStep === index;
+              return (
+                <button
+                  key={step.id}
+                  onClick={() => {
+                    setActiveStep(index);
+                    setSubStepIndex(0);
+                  }}
+                  className={`w-full text-left p-5 rounded-2xl transition-all duration-300 relative cursor-pointer border ${
+                    isActive
+                      ? 'bg-white/6 border-[#FF7580]/50 shadow-lg'
+                      : 'bg-transparent border-transparent hover:bg-white/2 hover:border-white/10'
+                  }`}
+                >
+                  <div className="flex items-start space-x-4">
+                    <span
+                      className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-colors ${
+                        isActive
+                          ? 'bg-[#FF7580] text-white'
+                          : 'bg-white/10 text-[#B3A6A8]'
+                      }`}
+                    >
+                      {step.id}
+                    </span>
 
-        {/* Cards Container */}
-        <div 
-          ref={containerRef}
-          className='flex gap-12 ml-25 transition-all duration-500 ease-in-out'
-        >
-          {getVisibleCards().map((step, idx) => (
-            <div 
-              key={`${step.id}-${idx}`}
-              className={`shrink-0 ${getCardWidth()} transition-all duration-500 ease-in-out transform ${
-                isAnimating ? 'translate-x-2 opacity-90' : 'translate-x-0 opacity-100'
-              } hover:scale-[1.02] hover:shadow-2xl`}
-            >
-              <div className='flex flex-col items-center text-center p-6'>
-                <div className="w-12 h-12 flex items-center justify-center rounded-full bg-primary mb-6 transition-transform duration-300 hover:scale-110">
-                  <p className="text-base font-bold leading-none text-primary-text">
-                    {step.id}
-                  </p>
-                </div>
+                    <div className="space-y-1">
+                      <h3
+                        className={`text-lg sm:text-xl font-bold transition-colors ${
+                          isActive ? 'text-[#FCEEEF]' : 'text-[#B3A6A8]'
+                        }`}
+                      >
+                        {step.title}
+                      </h3>
+                      {isActive && (
+                        <p className="text-sm text-[#B3A6A8] leading-relaxed pt-1">
+                          {step.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
-                <div className='w-full border-4 border-white rounded-3xl overflow-hidden transition-all duration-300 hover:border-primary'>
-                  <img 
-                    className='rounded-3xl w-full transition-transform duration-500 hover:scale-105'
-                    src={step.src} 
-                    alt={step.title}
+          {/* Vertical Mobile Phone Container */}
+          <div className="lg:col-span-7 flex justify-center items-center relative">
+            
+            <div className="absolute w-72 h-72 bg-[#FF7580]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div className="relative w-full max-w-[320px] sm:max-w-90 p-3 sm:p-4 rounded-[2.5rem] bg-white/3 border border-white/10 shadow-2xl backdrop-blur-md">
+              <div className="relative w-full aspect-9/18 rounded-2xl overflow-hidden bg-[#131112]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={`${activeStep}-${subStepIndex}`}
+                    src={activeImage}
+                    alt={currentStepObj.title}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 1.02 }}
+                    transition={{ duration: 0.4, ease: 'easeOut' }}
+                    className="w-full h-full object-cover rounded-2xl"
                   />
-                </div>
-
-                <h1 className='mt-5 text-2xl font-semibold transition-colors duration-300 hover:text-primary'>
-                  {step.title}
-                </h1>
-
-                <p className='mt-2 transition-colors duration-300 hover:text-gray-300'>
-                  {step.description}
-                </p>
+                </AnimatePresence>
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* Navigation Button - Next */}
-        <button 
-          onClick={handleNext}
-          disabled={isAnimating}
-          className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 flex items-center justify-center rounded-full bg-primary text-primary-text hover:bg-primary/80 ease-in-out duration-300 transition-all text-2xl ${
-            isAnimating ? 'opacity-50 cursor-not-allowed' : ''
-          }`}
-          aria-label="Next slide"
-        >
-          &gt;
-        </button>
-      </div>
+          </div>
 
-      {/* Pagination Dots */}
-      <div className='flex justify-center gap-3 mt-8'>
-        {steps.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => {
-              if (!isAnimating) {
-                setIsAnimating(true)
-                setCurrentIndex(index)
-                setTimeout(() => setIsAnimating(false), 500)
-              }
-            }}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentIndex 
-                ? 'bg-primary w-8' 
-                : 'bg-primary opacity-50'
-            } ${isAnimating ? 'cursor-not-allowed' : 'cursor-pointer hover:opacity-80'}`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
+        </AnimatedContainer>
+
       </div>
-    </div>
-  )
+    </section>
+  );
 }
 
-export default HowItWorks
+export default HowItWorks;

@@ -4,6 +4,8 @@
    BASE THEME
 ================================ */
 @layer base {
+
+
   html {
     scroll-behavior: smooth;
   }
@@ -207,4 +209,7 @@
 .group:hover .animate-scroll {
   animation-play-state: paused;
 }
+
+
+
 @tailwind utilities;

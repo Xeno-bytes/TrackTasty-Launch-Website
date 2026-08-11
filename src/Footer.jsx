@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import './index.css'
 
 import icon from './assets/logos/Tracktasty-logo-long.png'
-import Modal from './Modal.jsx' // Add this import
+import Modal from './Modal.jsx'
 
 function Footer() {
   const [count, setCount] = useState(0)
